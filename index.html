@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>臺北市火災與救護統計儀表板</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>🔥 臺北市火災與救護統計儀表板</h1>
+    <p class="subtitle">資料來源：臺北市資料大平臺（data.taipei）・臺北市政府消防局公開資料・民國 108–115 年</p>
+  </div>
+  <nav id="tabs">
+    <button class="tab active" data-tab="overview">總覽</button>
+    <button class="tab" data-tab="fire">火災地圖分析</button>
+    <button class="tab" data-tab="ems">119 與緊急救護</button>
+  </nav>
+</header>
+
+<!-- ============ 分頁 1：總覽 ============ -->
+<main id="page-overview" class="page active">
+  <section class="kpi-row" id="kpi-row"></section>
+  <section class="grid-2">
+    <div class="card">
+      <h2>歷年火災次數與死傷趨勢</h2>
+      <div class="chart-box"><canvas id="chart-yearly-trend"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>歷年財物損失（千元）</h2>
+      <div class="chart-box"><canvas id="chart-yearly-loss"></canvas></div>
+    </div>
+  </section>
+  <section class="card">
+    <h2>各行政區歷年火災次數比較</h2>
+    <div class="chart-box tall"><canvas id="chart-district-compare"></canvas></div>
+  </section>
+</main>
+
+<!-- ============ 分頁 2：火災地圖分析 ============ -->
+<main id="page-fire" class="page">
+  <section class="controls card">
+    <label>年度：
+      <select id="sel-year"></select>
+    </label>
+    <label>指標：
+      <select id="sel-metric">
+        <option value="t">火災次數</option>
+        <option value="cas">死傷人數</option>
+        <option value="loss">財物損失（千元）</option>
+      </select>
+    </label>
+    <span id="sel-district-label" class="pill">目前範圍：全市</span>
+    <button id="btn-reset" class="btn">↺ 回到全市</button>
+  </section>
+
+  <section class="grid-map">
+    <div class="card map-card">
+      <h2 id="map-title">行政區火災熱度圖</h2>
+      <div id="map"></div>
+      <p class="hint">點擊行政區可篩選右側圖表；再點一次或按「回到全市」取消。</p>
+    </div>
+    <div class="side-charts">
+      <div class="card">
+        <h2>起火時段分布</h2>
+        <div class="chart-box small"><canvas id="chart-hours"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>火災分類</h2>
+        <div class="chart-box small"><canvas id="chart-cat"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2>逐月火災次數</h2>
+      <div class="chart-box"><canvas id="chart-monthly"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>起火建物用途</h2>
+      <div class="chart-box"><canvas id="chart-usage"></canvas></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>行政區 × 起火時段 熱力圖 <span class="badge">哪一區、幾點最容易發生火災？</span></h2>
+    <div id="heatmap"></div>
+  </section>
+</main>
+
+<!-- ============ 分頁 3：119 與緊急救護 ============ -->
+<main id="page-ems" class="page">
+  <section class="kpi-row" id="ems-kpi-row"></section>
+  <section class="grid-2">
+    <div class="card">
+      <h2>119 受理電話：各進線方式</h2>
+      <div class="chart-box"><canvas id="chart-calls"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>119 有效 vs 無效電話比例</h2>
+      <div class="chart-box"><canvas id="chart-calls-valid"></canvas></div>
+    </div>
+  </section>
+  <section class="card note">
+    <h2>💡 觀察重點</h2>
+    <ul id="ems-insights"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>體驗生成式 AI 開發應用程式・示範專案｜資料：臺北市政府消防局（data.taipei 開放資料）｜地圖：Leaflet + OpenStreetMap</p>
+</footer>
+
+<script src="data/data.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
